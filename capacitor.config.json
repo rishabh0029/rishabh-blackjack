@@ -1,0 +1,7 @@
+{
+  "appId": "com.rishabh.blackjack",
+  "appName": "Rishabh's Blackjack",
+  "webDir": "www",
+  "backgroundColor": "#4a0a1f",
+  "ios": { "contentInset": "never", "scrollEnabled": false }
+}

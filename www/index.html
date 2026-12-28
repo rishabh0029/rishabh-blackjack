@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rishabh's Blackjack</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div class="bank"><span>Chips</span><b id="bank">0</b></div>
+    <h1>Rishabh’s Blackjack</h1>
+    <button id="menuBtn" class="round" aria-label="Stats and settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+
+  <section id="table" aria-label="Table">
+    <div id="dealer" class="seat">
+      <div class="cards"></div>
+      <div class="tag"></div>
+    </div>
+    <div id="middle">
+      <svg id="arc" viewBox="0 0 360 74" aria-hidden="true">
+        <path id="curve" d="M14 14Q180 84 346 14" fill="none"/>
+        <path class="line" d="M4 24Q180 100 356 24"/>
+        <text><textPath href="#curve" startOffset="50%" text-anchor="middle">Blackjack pays 3 to 2</textPath></text>
+      </svg>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </div>
+    <div id="player"></div>
+  </section>
+
+  <footer id="controls"></footer>
+</main>
+
+<dialog id="menu" aria-labelledby="menuTitle">
+  <div class="sheetHead"><h2 id="menuTitle">Your game</h2><button id="closeMenu" class="round" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <dl id="stats"></dl>
+  <h3>Settings</h3>
+  <label class="row"><span>Strategy coach<small>Tells you when another move was better</small></span><input type="checkbox" role="switch" id="set-coach"></label>
+  <label class="row"><span>Sound</span><input type="checkbox" role="switch" id="set-sound"></label>
+  <label class="row" id="hapticRow"><span>Vibration</span><input type="checkbox" role="switch" id="set-haptics"></label>
+  <h3>House rules</h3>
+  <ul>
+    <li>Six decks. The dealer stands on every 17.</li>
+    <li>Blackjack pays 3 to 2. Insurance pays 2 to 1.</li>
+    <li>Double on any first two cards, also after a split.</li>
+    <li>Split up to four hands. Split aces get one card each.</li>
+  </ul>
+  <p class="fine">Chips are for play only. They can’t be bought, sold or cashed out, and skill here doesn’t predict success at real-money gambling. The game works offline and collects no data.</p>
+  <button id="reset" class="quiet">Reset chips and stats</button>
+</dialog>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
